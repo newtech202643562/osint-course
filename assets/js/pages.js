@@ -29,7 +29,7 @@
         html += '<div class="unit"><div class="unit-head">' +
           '<div class="idx">' + ar(i + 1) + "</div>" +
           "<div><h3>" + esc(u.title) + '</h3><p>' + esc(u.summary) + "</p></div>" +
-          '<div style="margin-inline-start:auto"><span class="pill' + (done === lessons.length ? " ok" : "") + '">' + frac(ar(done), ar(lessons.length)) + " مكتمل</span></div>" +
+          '<div style="margin-inline-start:auto"><span class="pill' + (done === lessons.length ? " ok" : "") + '">' + (done === 0 ? "لم يبدأ" : frac(ar(done), ar(lessons.length)) + " مكتمل") + "</span></div>" +
           "</div><div class=\"unit-body\">";
         lessons.forEach(function (l, j) {
           var doneL = st.s.lessons[l.id] && st.s.lessons[l.id].done;
