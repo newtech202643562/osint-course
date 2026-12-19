@@ -1,0 +1,27 @@
+name: unpack-site
+on:
+  push:
+    paths:
+      - 'osint-course.zip'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check archive
+        id: chk
+        run: |
+          if [ -f osint-course.zip ]; then echo "exists=yes" >> "$GITHUB_OUTPUT"; else echo "exists=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Unpack and commit
+        if: steps.chk.outputs.exists == 'yes'
+        run: |
+          unzip -o osint-course.zip -d .
+          rm -f osint-course.zip
+          git config user.name "site-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Add site files from archive"
+          git push
